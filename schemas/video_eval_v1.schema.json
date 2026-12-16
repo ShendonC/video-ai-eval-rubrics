@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ShendonC/video-ai-eval-rubrics/schemas/video_eval_v1.schema.json",
+  "title": "Generative Video Technical Evaluation v1",
+  "type": "object",
+  "required": [
+    "clip_id",
+    "modality",
+    "scores",
+    "defects",
+    "overall_verdict",
+    "technical_rationale"
+  ],
+  "properties": {
+    "clip_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modality": {
+      "type": "string",
+      "enum": [
+        "text-to-video",
+        "image-to-video",
+        "video-to-video"
+      ]
+    },
+    "scores": {
+      "type": "object",
+      "required": [
+        "temporal_continuity",
+        "motion_physics",
+        "lighting_color_consistency",
+        "camera_framing",
+        "prompt_adherence",
+        "audio_visual_sync"
+      ],
+      "properties": {
+        "temporal_continuity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "motion_physics": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "lighting_color_consistency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "camera_framing": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "prompt_adherence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "audio_visual_sync": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        }
+      },
+      "additionalProperties": false
+    },
+    "defects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "timestamp_sec",
+          "category",
+          "severity",
+          "note"
+        ],
+        "properties": {
+          "timestamp_sec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "identity_drift",
+              "morphing_artifact",
+              "physics_violation",
+              "lighting_flicker",
+              "framing_error",
+              "prompt_mismatch",
+              "lip_sync_drift",
+              "text_garbling"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "minor",
+              "major",
+              "critical"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 5
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "overall_verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "borderline",
+        "fail"
+      ]
+    },
+    "technical_rationale": {
+      "type": "string",
+      "minLength": 20
+    }
+  },
+  "additionalProperties": false
+}
